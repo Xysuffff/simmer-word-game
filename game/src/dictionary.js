@@ -43,7 +43,8 @@ export async function loadDictionary() {
   ingest(FALLBACK);
   try {
     const response = await fetch(new URL('../data/words.txt', import.meta.url));
-    if (response.ok) ingest((await response.text()).split('\n'));
+    // The list is one comma-separated line, so the dossier counts it as a single line of data.
+    if (response.ok) ingest((await response.text()).split(','));
   } catch {
     // Offline or file://: the fallback words carry the round.
   }
